@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APT Pharma Technologies — Brand Identity Case Study | Idrish Bhatia</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Syne (Display) + Space Grotesk (Body) + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'apt-mist': '#E8ECEA',
+            'apt-ink': '#141B17',
+            'apt-forest': '#1D321E',
+            'apt-emerald': '#2E6F40',
+            'apt-sage': '#4A7C59',
+            'apt-olive': '#88A47E',
+            'apt-cream': '#F5F7F5',
+          },
+          fontFamily: {
+            display: ['"Syne"', 'sans-serif'],
+            sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #E8ECEA;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(46, 111, 64, 0.08) 0px, transparent 50%),
+        radial-gradient(at 90% 80%, rgba(136, 164, 126, 0.14) 0px, transparent 50%);
+      color: #141B17;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::selection { background: #2E6F40; color: #FFFFFF; }
+
+    /* Bento Card Base */
+    .bento-card {
+      background: #FFFFFF;
+      border-radius: 28px;
+      border: 1px solid rgba(20, 27, 23, 0.07);
+      box-shadow: 0 20px 50px -24px rgba(20, 27, 23, 0.12);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .bento-card:hover {
+      box-shadow: 0 28px 60px -22px rgba(29, 50, 30, 0.18);
+    }
+
+    /* Glass Hero Accent */
+    .forest-gradient {
+      background: linear-gradient(135deg, #162617 0%, #1D321E 45%, #2E6F40 100%);
+    }
+
+    /* Subtle Blueprint Grid for Anatomy Inspector */
+    .logo-grid-overlay {
+      background-image:
+        linear-gradient(to right, rgba(46, 111, 64, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(46, 111, 64, 0.16) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* 3D Interactive Visiting Card */
+    .card-3d-stage { perspective: 1600px; }
+    .card-3d-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.72 / 1;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .card-3d-inner.is-flipped { transform: rotateY(180deg); }
+    .card-3d-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid rgba(20, 27, 23, 0.1);
+      box-shadow: 0 28px 60px -18px rgba(20, 27, 23, 0.22);
+    }
+    .card-3d-back { transform: rotateY(180deg); }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Pulse pins */
+    @keyframes pulsePin {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.95); opacity: 0; }
+    }
+    .pin::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 2px solid #2E6F40;
+      animation: pulsePin 2s ease-out infinite;
+    }
+    .pin.active {
+      background: #141B17;
+      color: #FFFFFF;
+      transform: scale(1.12);
+    }
+
+    /* Smooth Marquee */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+
+    #toast { transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+  </style>
+</head>
+<body class="pb-28">
+
+  <!-- Scroll Progress Pill -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-transparent z-[60]">
+    <div id="scrollBar" class="h-full bg-gradient-to-r from-apt-forest via-apt-emerald to-apt-olive w-0 transition-[width] duration-75"></div>
+  </div>
+
+  <!-- Minimal Top Header -->
+  <header class="max-w-[1360px] mx-auto px-5 sm:px-8 pt-6 pb-2 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-full forest-gradient flex items-center justify-center text-white font-display font-bold text-xs shadow-md">
+        IB
+      </div>
+      <div>
+        <div class="font-bold text-sm tracking-tight leading-none text-apt-ink">Idrish Bhatia</div>
+        <div class="font-mono text-[10px] text-apt-sage uppercase tracking-widest mt-0.5">Brand Identity Case Study</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-wider bg-white/80 backdrop-blur px-4 py-2 rounded-full border border-apt-ink/10 shadow-sm">
+      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>APT Pharma · 2025</span>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-[1360px] mx-auto px-5 sm:px-8 pt-6 space-y-6">
+
+    <!-- ================================================================
+         01 / BENTO HERO SECTION
+         ================================================================ -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Primary Headline Card -->
+      <div class="lg:col-span-7 bento-card forest-gradient text-white p-8 sm:p-12 flex flex-col justify-between min-h-[420px] relative overflow-hidden">
+        <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-apt-olive/20 blur-3xl pointer-events-none"></div>
+        <div class="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.18em] text-apt-olive relative z-10">
+          <span>Case Study 03</span>
+          <span>01 / 06</span>
+        </div>
+        <div class="my-8 relative z-10">
+          <h1 class="font-display text-4xl sm:text-6xl xl:text-[68px] font-extrabold leading-[0.98] tracking-[-0.03em]">
+            APT Pharma<br />
+            <span class="text-apt-olive">Technologies</span>
+          </h1>
+          <p class="mt-5 text-white/80 text-base sm:text-lg max-w-lg leading-relaxed">
+            An engineered brand identity I crafted for a pharmaceutical SPM &amp; precision manufacturing firm—translating <strong class="text-white">Innovate · Develop · Deliver</strong> across logo, print cards, and email signatures.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 relative z-10 font-mono text-[10px] uppercase tracking-wider">
+          <span class="px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur border border-white/15">Logo System</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur border border-white/15">Visiting Cards</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur border border-white/15">Email Signature</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-apt-olive text-apt-ink font-semibold">Role: Brand Designer</span>
+        </div>
+      </div>
+
+      <!-- Right Column Stacked Bento Logo Plate + Specs -->
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        <div id="heroPlate" class="bento-card flex-1 p-8 sm:p-10 flex flex-col justify-between transition-colors duration-300 bg-white">
+          <div id="heroPlateMeta" class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-apt-sage">
+            <span>Primary Mark</span>
+            <button onclick="toggleHeroPlate()" class="px-3 py-1 rounded-full border border-current hover:bg-apt-ink hover:text-white transition cursor-pointer">
+              Invert
+            </button>
+          </div>
+          <div class="my-6 flex items-center justify-center">
+            <img id="heroPlateImg" src="./Full logo PNG.png" alt="APT Pharma Technologies Logo" class="w-full max-w-[320px] h-auto object-contain transition duration-300" />
+          </div>
+          <div id="heroPlateFoot" class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-apt-ink/60">
+            <span>Rounded Geometric</span>
+            <span id="heroPlateHex">#1D321E</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-5">
+          <div class="bento-card p-5 bg-white">
+            <div class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-apt-sage mb-1">Location</div>
+            <div class="font-display font-bold text-lg text-apt-ink">Ahmedabad</div>
+            <div class="text-xs text-apt-ink/60">Vatva GIDC, Gujarat</div>
+          </div>
+          <div class="bento-card p-5 bg-white">
+            <div class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-apt-sage mb-1">Deliverables</div>
+            <div class="font-display font-bold text-lg text-apt-ink">03 Assets</div>
+            <div class="text-xs text-apt-ink/60">Logo · Print · Digital</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soft Rounded Ticker Pill -->
+    <div class="bento-card bg-white/90 py-3.5 overflow-hidden select-none">
+      <div class="marquee-track font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-apt-forest">
+        <div class="flex items-center gap-10 pr-10">
+          <span>Innovate · Develop · Deliver</span><span class="w-2 h-2 rounded-full bg-apt-emerald"></span>
+          <span>Special Purpose Machines</span><span class="w-2 h-2 rounded-full bg-apt-emerald"></span>
+          <span>Precision Engineering</span><span class="w-2 h-2 rounded-full bg-apt-emerald"></span>
+          <span>Identity &amp; Collateral</span><span class="w-2 h-2 rounded-full bg-apt-emerald"></span>
+        </div>
+        <div class="flex items-center gap-10 pr-10" aria-hidden="true">
+          <span>Innovate · Develop · Deliver</span><span class="w-2 h-2 rounded-full bg-apt-emerald"></span>
+          <span>Special Purpose Machines</span><span class="w-2 h-2 rounded-full bg-apt-emerald"></span>
+          <span>Precision Engineering</span><span class="w-2 h-2 rounded-full bg-apt-emerald"></span>
+          <span>Identity &amp; Collateral</span><span class="w-2 h-2 rounded-full bg-apt-emerald"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         02 / MY DESIGN PROCESS (3-CARD BENTO ROW)
+         ================================================================ -->
+    <section id="process" class="pt-10 reveal">
+      <div class="flex items-end justify-between px-2 mb-6">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-apt-emerald mb-1">02 / My Craft &amp; Rationale</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-apt-ink tracking-tight">Design Process</h2>
+        </div>
+        <span class="font-mono text-[11px] text-apt-ink/50">02 / 06</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bento-card p-8 bg-white">
+          <div class="w-11 h-11 rounded-2xl bg-apt-mist text-apt-emerald font-mono font-bold text-sm flex items-center justify-center mb-6">01</div>
+          <h3 class="font-display font-bold text-xl text-apt-ink mb-2.5">Avoiding Industry Clichés</h3>
+          <p class="text-sm text-apt-ink/70 leading-relaxed">
+            Instead of predictable gears or capsule icons, I built uniform rounded strokes that quietly reflect CNC-machined precision and cleanroom reliability.
+          </p>
+        </div>
+        <div class="bento-card p-8 bg-white">
+          <div class="w-11 h-11 rounded-2xl bg-apt-mist text-apt-emerald font-mono font-bold text-sm flex items-center justify-center mb-6">02</div>
+          <h3 class="font-display font-bold text-xl text-apt-ink mb-2.5">The Focal Dot in ‘A’</h3>
+          <p class="text-sm text-apt-ink/70 leading-relaxed">
+            I removed the traditional crossbar from the letter <strong>A</strong> and anchored it with a centered sage circle—symbolizing calibration, focus, and engineering accuracy.
+          </p>
+        </div>
+        <div class="bento-card p-8 bg-white">
+          <div class="w-11 h-11 rounded-2xl bg-apt-mist text-apt-emerald font-mono font-bold text-sm flex items-center justify-center mb-6">03</div>
+          <h3 class="font-display font-bold text-xl text-apt-ink mb-2.5">System Consistency</h3>
+          <p class="text-sm text-apt-ink/70 leading-relaxed">
+            I carried the exact triangular pattern motif, deep forest hierarchy, and clean sans-serif spacing across the double-sided visiting cards and email signature.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03 / INTERACTIVE LOGO ANATOMY LAB
+         ================================================================ -->
+    <section id="anatomy" class="pt-10 reveal">
+      <div class="bento-card p-6 sm:p-10 bg-white">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-apt-emerald mb-1">03 / Technical Inspection</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-apt-ink tracking-tight">Logo Anatomy Lab</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-wider">
+            <button id="btnGrid" onclick="toggleGrid()" class="px-4 py-2 rounded-full bg-apt-mist text-apt-ink hover:bg-apt-ink hover:text-white transition cursor-pointer">Grid Overlay</button>
+            <button id="btnClear" onclick="toggleClearspace()" class="px-4 py-2 rounded-full bg-apt-mist text-apt-ink hover:bg-apt-ink hover:text-white transition cursor-pointer">Clearspace</button>
+            <button onclick="pickPin(0)" class="px-3 py-2 text-apt-emerald hover:text-apt-ink cursor-pointer">Reset</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 bg-apt-cream rounded-3xl border border-apt-ink/5 p-10 sm:p-14 flex flex-col items-center justify-center relative min-h-[360px] sm:min-h-[420px] overflow-hidden">
+            <div id="gridLayer" class="hidden absolute inset-0 logo-grid-overlay pointer-events-none"></div>
+            <div id="anatomyScaleBox" class="relative w-full max-w-[440px] transition-transform duration-200">
+              <div id="clearLayer" class="hidden absolute -inset-6 border-2 border-dashed border-apt-emerald rounded-2xl pointer-events-none">
+                <span class="absolute -top-3 left-4 font-mono text-[9.5px] font-semibold uppercase tracking-widest text-apt-emerald bg-apt-cream px-2">Min Clearspace: 1× Dot</span>
+              </div>
+              <img src="./Full logo PNG.png" alt="APT Pharma Logo Anatomy" class="w-full h-auto object-contain select-none" />
+
+              <button id="p-1" onclick="pickPin(1)" class="pin absolute top-[35%] left-[21%] w-8 h-8 rounded-full bg-apt-emerald text-white font-mono text-xs font-bold flex items-center justify-center border-2 border-white shadow-md transition cursor-pointer">01</button>
+              <button id="p-2" onclick="pickPin(2)" class="pin absolute top-[8%] left-[72%] w-8 h-8 rounded-full bg-apt-emerald text-white font-mono text-xs font-bold flex items-center justify-center border-2 border-white shadow-md transition cursor-pointer">02</button>
+              <button id="p-3" onclick="pickPin(3)" class="pin absolute bottom-[-2%] left-[48%] w-8 h-8 rounded-full bg-apt-emerald text-white font-mono text-xs font-bold flex items-center justify-center border-2 border-white shadow-md transition cursor-pointer">03</button>
+            </div>
+
+            <div class="mt-10 w-full max-w-[300px] flex items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-widest text-apt-sage relative z-10">
+              <span>Scale</span>
+              <input id="logoScale" type="range" min="45" max="105" value="100" oninput="setLogoScale(this.value)" class="flex-1 accent-apt-emerald cursor-pointer" />
+              <span id="logoScaleVal">100%</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <button id="c-1" onclick="pickPin(1)" class="w-full text-left p-5 rounded-2xl bg-apt-cream border border-transparent hover:border-apt-emerald transition cursor-pointer">
+              <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-apt-emerald block mb-1">01 · Precision Focal Dot</span>
+              <p class="text-sm text-apt-ink/75 leading-relaxed">Dropping the crossbar of the <strong>A</strong> for a centered sage circle creates an unmistakable mark symbolizing calibration.</p>
+            </button>
+            <button id="c-2" onclick="pickPin(2)" class="w-full text-left p-5 rounded-2xl bg-apt-cream border border-transparent hover:border-apt-emerald transition cursor-pointer">
+              <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-apt-emerald block mb-1">02 · Rounded Terminals</span>
+              <p class="text-sm text-apt-ink/75 leading-relaxed">Uniform corner radii echo hygienic stainless-steel tubing and balanced modern machinery.</p>
+            </button>
+            <button id="c-3" onclick="pickPin(3)" class="w-full text-left p-5 rounded-2xl bg-apt-cream border border-transparent hover:border-apt-emerald transition cursor-pointer">
+              <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-apt-emerald block mb-1">03 · Tracked Lockup</span>
+              <p class="text-sm text-apt-ink/75 leading-relaxed">Wide-tracked uppercase lettering for <em>PHARMA TECHNOLOGIES</em> anchors the lighter olive tagline.</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04 / CHROMATIC SYSTEM & LIVE CONTRAST TESTER
+         ================================================================ -->
+    <section id="palette" class="pt-10 reveal">
+      <div class="bento-card p-6 sm:p-10 bg-white">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-apt-emerald mb-1">04 / Chromatic System</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-apt-ink tracking-tight">Engineered Green Palette</h2>
+          </div>
+          <span class="font-mono text-[10.5px] uppercase tracking-wider text-apt-ink/50">Click swatch to copy HEX</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <button onclick="copyVal('#1D321E', 'Forest Slate')" class="group text-left rounded-2xl overflow-hidden border border-apt-ink/10 hover:-translate-y-1 transition cursor-pointer">
+            <div class="h-36 bg-[#1D321E] p-4 flex items-end"><span class="font-mono text-[10px] uppercase text-white/85 opacity-0 group-hover:opacity-100 transition">Click to copy</span></div>
+            <div class="p-4 bg-white"><div class="font-display font-bold">Forest Slate</div><div class="font-mono text-xs text-apt-sage mt-0.5">#1D321E</div></div>
+          </button>
+          <button onclick="copyVal('#3B653A', 'Precision Sage')" class="group text-left rounded-2xl overflow-hidden border border-apt-ink/10 hover:-translate-y-1 transition cursor-pointer">
+            <div class="h-36 bg-[#3B653A] p-4 flex items-end"><span class="font-mono text-[10px] uppercase text-white/90 opacity-0 group-hover:opacity-100 transition">Click to copy</span></div>
+            <div class="p-4 bg-white"><div class="font-display font-bold">Precision Sage</div><div class="font-mono text-xs text-apt-sage mt-0.5">#3B653A</div></div>
+          </button>
+          <button onclick="copyVal('#7A906F', 'Olive Tone')" class="group text-left rounded-2xl overflow-hidden border border-apt-ink/10 hover:-translate-y-1 transition cursor-pointer">
+            <div class="h-36 bg-[#7A906F] p-4 flex items-end"><span class="font-mono text-[10px] uppercase text-white/90 opacity-0 group-hover:opacity-100 transition">Click to copy</span></div>
+            <div class="p-4 bg-white"><div class="font-display font-bold">Olive Tone</div><div class="font-mono text-xs text-apt-sage mt-0.5">#7A906F</div></div>
+          </button>
+          <button onclick="copyVal('#F2F4F3', 'Titanium Mist')" class="group text-left rounded-2xl overflow-hidden border border-apt-ink/10 hover:-translate-y-1 transition cursor-pointer">
+            <div class="h-36 bg-[#F2F4F3] p-4 flex items-end"><span class="font-mono text-[10px] uppercase text-apt-ink/70 opacity-0 group-hover:opacity-100 transition">Click to copy</span></div>
+            <div class="p-4 bg-white"><div class="font-display font-bold">Titanium Mist</div><div class="font-mono text-xs text-apt-sage mt-0.5">#F2F4F3</div></div>
+          </button>
+        </div>
+
+        <div class="rounded-3xl overflow-hidden border border-apt-ink/10">
+          <div class="bg-apt-cream px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-apt-ink/5">
+            <span class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-apt-forest">Live Surface Contrast Tester</span>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] font-semibold uppercase">
+              <button onclick="setSurface('#FFFFFF', '#141B17', 'none', 'Pure White')" class="px-3 py-1 rounded-full bg-white text-apt-ink border border-apt-ink/10 cursor-pointer">White</button>
+              <button onclick="setSurface('#E8ECEA', '#141B17', 'none', 'Aluminium Mist')" class="px-3 py-1 rounded-full bg-[#E8ECEA] text-apt-ink border border-apt-ink/10 cursor-pointer">Mist</button>
+              <button onclick="setSurface('#1D321E', '#FFFFFF', 'brightness(0) invert(1)', 'Forest Slate')" class="px-3 py-1 rounded-full bg-[#1D321E] text-white cursor-pointer">Forest</button>
+              <button onclick="setSurface('#3B653A', '#FFFFFF', 'brightness(0) invert(1)', 'Precision Sage')" class="px-3 py-1 rounded-full bg-[#3B653A] text-white cursor-pointer">Sage</button>
+            </div>
+          </div>
+          <div id="liveSurface" class="h-52 sm:h-60 bg-white flex flex-col items-center justify-center p-8 transition-colors duration-300">
+            <img id="liveSurfaceImg" src="./Full logo PNG.png" alt="Live Surface Logo Test" class="max-h-24 sm:max-h-28 w-auto object-contain transition duration-300" />
+            <span id="liveSurfaceLbl" class="mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-apt-ink/60">Pure White · #FFFFFF</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         05 / INTERACTIVE 3D VISITING CARD SHOWCASE
+         ================================================================ -->
+    <section id="cards" class="pt-10 reveal">
+      <div class="bento-card p-6 sm:p-10 bg-white">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-apt-emerald mb-1">05 / Print Collateral</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-apt-ink tracking-tight">Visiting Card Design</h2>
+          </div>
+          <div class="flex gap-1.5 bg-apt-mist p-1 rounded-full font-mono text-[10.5px] uppercase font-semibold">
+            <button id="tab-3d" onclick="setView('3d')" class="px-4 py-1.5 rounded-full bg-apt-ink text-white cursor-pointer transition">3D Flip</button>
+            <button id="tab-flat" onclick="setView('flat')" class="px-4 py-1.5 rounded-full text-apt-ink hover:bg-white cursor-pointer transition">Side-by-Side</button>
+          </div>
+        </div>
+
+        <div id="view-3d" class="bg-apt-cream rounded-3xl p-8 sm:p-16 flex flex-col items-center justify-center border border-apt-ink/5">
+          <div class="card-3d-stage w-full max-w-[600px]" id="tiltBox">
+            <div id="flipCard" class="card-3d-inner" onclick="this.classList.toggle('is-flipped')">
+              <div class="card-3d-face bg-white p-2">
+                <img src="./Front.jpg" alt="APT Pharma Visiting Card Front" class="w-full h-full object-contain rounded-xl" />
+              </div>
+              <div class="card-3d-face card-3d-back bg-white p-2">
+                <img src="./back.png" alt="APT Pharma Visiting Card Back" class="w-full h-full object-contain rounded-xl" />
+              </div>
+            </div>
+          </div>
+          <div class="mt-9 flex items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-apt-ink/70">
+            <span>Move mouse to tilt</span>
+            <span>·</span>
+            <button onclick="document.getElementById('flipCard').classList.toggle('is-flipped')" class="text-apt-emerald font-semibold underline underline-offset-4 hover:text-apt-ink cursor-pointer">
+              Click to flip card
+            </button>
+          </div>
+        </div>
+
+        <div id="view-flat" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-apt-cream rounded-3xl p-6 sm:p-8 border border-apt-ink/5">
+            <img src="./Front.jpg" alt="Visiting Card Front" class="w-full h-auto rounded-xl shadow-lg" />
+            <p class="font-mono text-[10.5px] uppercase tracking-wider text-apt-sage mt-4">Front · Geometric Pattern &amp; QR Code</p>
+          </div>
+          <div class="bg-apt-cream rounded-3xl p-6 sm:p-8 border border-apt-ink/5">
+            <img src="./back.png" alt="Visiting Card Back" class="w-full h-auto rounded-xl shadow-lg" />
+            <p class="font-mono text-[10.5px] uppercase tracking-wider text-apt-sage mt-4">Back · Split Layout &amp; Contact Hierarchy</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         06 / INTERACTIVE EMAIL SIGNATURE PREVIEW
+         ================================================================ -->
+    <section id="signature" class="pt-10 reveal">
+      <div class="bento-card p-6 sm:p-10 bg-white">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-apt-emerald mb-1">06 / Digital Touchpoint</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-apt-ink tracking-tight">Email Signature Preview</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase font-semibold">
+            <button id="sigDesk" onclick="setSigWidth('desk')" class="px-4 py-1.5 rounded-full bg-apt-ink text-white cursor-pointer">Desktop</button>
+            <button id="sigMob" onclick="setSigWidth('mob')" class="px-4 py-1.5 rounded-full bg-apt-mist text-apt-ink cursor-pointer">Mobile</button>
+            <button onclick="copyVal('Alpesh Mistry | Managing Partner | APT Pharma Technologies | am@aptpharma.com | +91 99130 10978', 'Signature Text')" class="px-4 py-1.5 rounded-full bg-apt-emerald text-white cursor-pointer">Copy Details</button>
+          </div>
+        </div>
+
+        <div id="sigFrame" class="max-w-[940px] mx-auto bg-apt-cream rounded-3xl border border-apt-ink/10 overflow-hidden shadow-inner transition-all duration-300">
+          <div class="px-6 py-3.5 bg-apt-ink text-white flex items-center justify-between font-mono text-[10px] uppercase tracking-widest">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-apt-olive"></span>
+            </div>
+            <span id="sigLabel">Desktop Email Preview</span>
+          </div>
+          <div class="px-6 sm:px-9 py-4 border-b border-apt-ink/5 font-mono text-xs text-apt-ink/70 space-y-1 bg-white">
+            <div><span class="text-apt-sage inline-block w-16">FROM</span> <span class="text-apt-ink font-semibold">Alpesh Mistry &lt;am@aptpharma.com&gt;</span></div>
+            <div><span class="text-apt-sage inline-block w-16">SUBJECT</span> <span class="text-apt-ink">Brand Identity Rollout — APT Pharma Technologies</span></div>
+          </div>
+          <div class="px-6 sm:px-9 py-7 space-y-4 bg-white">
+            <p class="text-sm sm:text-[15px] leading-relaxed text-apt-ink/75 max-w-2xl">
+              Hi Team,<br /><br />
+              Sharing the finalized email signature banner aligned with our updated logo and visiting card system. Every element is kept crisp for both desktop and mobile clients.
+            </p>
+            <p class="text-sm text-apt-ink/75">Warm regards,</p>
+            <div class="pt-1">
+              <img src="./Alpesh.png" alt="APT Pharma Email Signature - Alpesh Mistry" class="w-full h-auto rounded-xl border border-apt-ink/10" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Bento Card -->
+    <footer class="pt-6 pb-4">
+      <div class="bento-card forest-gradient text-white px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.14em]">
+        <div><span class="text-apt-olive font-semibold">Designed by Idrish Bhatia</span> · Brand Identity Portfolio</div>
+        <div class="text-white/60">APT Pharma Technologies · 2025</div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- FLOATING BOTTOM GLASS NAVIGATION DOCK -->
+  <nav class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-apt-ink/85 backdrop-blur-lg text-white px-3 py-2 rounded-full border border-white/15 shadow-2xl flex items-center gap-1 sm:gap-2 font-mono text-[10.5px] uppercase tracking-wider">
+    <a href="#top" class="px-3 py-1.5 rounded-full hover:bg-white/15 transition">Top</a>
+    <a href="#process" class="px-3 py-1.5 rounded-full hover:bg-white/15 transition hidden sm:inline">Process</a>
+    <a href="#anatomy" class="px-3 py-1.5 rounded-full hover:bg-white/15 transition">Anatomy</a>
+    <a href="#palette" class="px-3 py-1.5 rounded-full hover:bg-white/15 transition">Palette</a>
+    <a href="#cards" class="px-3 py-1.5 rounded-full hover:bg-white/15 transition">Cards</a>
+    <a href="#signature" class="px-3 py-1.5 rounded-full bg-apt-emerald text-white hover:bg-apt-olive hover:text-apt-ink transition">Signature</a>
+  </nav>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 bg-apt-ink text-white px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider shadow-xl border border-apt-olive/40">
+    Copied
+  </div>
+
+  <script>
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 1900);
+    }
+
+    function copyVal(val, name) {
+      const ta = document.createElement('textarea');
+      ta.value = val; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(`Copied ${name} · ${val}`); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function pickPin(n) {
+      [1, 2, 3].forEach(i => {
+        document.getElementById(`p-${i}`).classList.remove('active');
+        document.getElementById(`c-${i}`).classList.remove('border-apt-emerald', 'bg-white', 'shadow-sm');
+      });
+      if (!n) return;
+      document.getElementById(`p-${n}`).classList.add('active');
+      document.getElementById(`c-${n}`).classList.add('border-apt-emerald', 'bg-white', 'shadow-sm');
+    }
+
+    let heroInverted = false;
+    function toggleHeroPlate() {
+      heroInverted = !heroInverted;
+      const plate = document.getElementById('heroPlate');
+      const img = document.getElementById('heroPlateImg');
+      const meta = document.getElementById('heroPlateMeta');
+      const foot = document.getElementById('heroPlateFoot');
+      const hex = document.getElementById('heroPlateHex');
+      if (heroInverted) {
+        plate.classList.replace('bg-white', 'bg-apt-ink');
+        img.style.filter = 'brightness(0) invert(1)';
+        meta.classList.replace('text-apt-sage', 'text-apt-olive');
+        foot.classList.replace('text-apt-ink/60', 'text-white/60');
+        hex.textContent = '#FFFFFF';
+      } else {
+        plate.classList.replace('bg-apt-ink', 'bg-white');
+        img.style.filter = 'none';
+        meta.classList.replace('text-apt-olive', 'text-apt-sage');
+        foot.classList.replace('text-white/60', 'text-apt-ink/60');
+        hex.textContent = '#1D321E';
+      }
+    }
+
+    function toggleGrid() {
+      const hidden = document.getElementById('gridLayer').classList.toggle('hidden');
+      const btn = document.getElementById('btnGrid');
+      btn.classList.toggle('bg-apt-ink', !hidden);
+      btn.classList.toggle('text-white', !hidden);
+      btn.classList.toggle('bg-apt-mist', hidden);
+      btn.classList.toggle('text-apt-ink', hidden);
+    }
+    function toggleClearspace() {
+      const hidden = document.getElementById('clearLayer').classList.toggle('hidden');
+      const btn = document.getElementById('btnClear');
+      btn.classList.toggle('bg-apt-ink', !hidden);
+      btn.classList.toggle('text-white', !hidden);
+      btn.classList.toggle('bg-apt-mist', hidden);
+      btn.classList.toggle('text-apt-ink', hidden);
+    }
+    function setLogoScale(val) {
+      document.getElementById('logoScaleVal').textContent = `${val}%`;
+      document.getElementById('anatomyScaleBox').style.transform = `scale(${val / 100})`;
+    }
+
+    function setSurface(bg, fg, filter, name) {
+      const stage = document.getElementById('liveSurface');
+      const img = document.getElementById('liveSurfaceImg');
+      const lbl = document.getElementById('liveSurfaceLbl');
+      stage.style.backgroundColor = bg;
+      img.style.filter = filter;
+      lbl.style.color = fg;
+      lbl.textContent = `${name} · ${bg}`;
+    }
+
+    function setSigWidth(mode) {
+      const frame = document.getElementById('sigFrame');
+      const lbl = document.getElementById('sigLabel');
+      const d = document.getElementById('sigDesk');
+      const m = document.getElementById('sigMob');
+      if (mode === 'mob') {
+        frame.classList.replace('max-w-[940px]', 'max-w-[400px]');
+        lbl.textContent = 'Mobile Email Preview';
+        m.className = 'px-4 py-1.5 rounded-full bg-apt-ink text-white cursor-pointer';
+        d.className = 'px-4 py-1.5 rounded-full bg-apt-mist text-apt-ink cursor-pointer';
+      } else {
+        frame.classList.replace('max-w-[400px]', 'max-w-[940px]');
+        lbl.textContent = 'Desktop Email Preview';
+        d.className = 'px-4 py-1.5 rounded-full bg-apt-ink text-white cursor-pointer';
+        m.className = 'px-4 py-1.5 rounded-full bg-apt-mist text-apt-ink cursor-pointer';
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('scrollBar').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    });
+
+    function setView(mode) {
+      const v3 = document.getElementById('view-3d');
+      const vf = document.getElementById('view-flat');
+      const b3 = document.getElementById('tab-3d');
+      const bf = document.getElementById('tab-flat');
+      if (mode === '3d') {
+        v3.classList.remove('hidden'); vf.classList.add('hidden');
+        b3.className = 'px-4 py-1.5 rounded-full bg-apt-ink text-white cursor-pointer transition';
+        bf.className = 'px-4 py-1.5 rounded-full text-apt-ink hover:bg-white cursor-pointer transition';
+      } else {
+        v3.classList.add('hidden'); vf.classList.remove('hidden');
+        bf.className = 'px-4 py-1.5 rounded-full bg-apt-ink text-white cursor-pointer transition';
+        b3.className = 'px-4 py-1.5 rounded-full text-apt-ink hover:bg-white cursor-pointer transition';
+      }
+    }
+
+    const box = document.getElementById('tiltBox');
+    const card = document.getElementById('flipCard');
+    box.addEventListener('mousemove', (e) => {
+      if (card.classList.contains('is-flipped')) return;
+      const r = box.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 12}deg)`;
+    });
+    box.addEventListener('mouseleave', () => {
+      if (!card.classList.contains('is-flipped')) card.style.transform = '';
+    });
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
