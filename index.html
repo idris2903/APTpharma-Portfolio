@@ -433,7 +433,84 @@
         </div>
       </div>
     </section>
+ <!-- ================================================================
+         05 / TYPOGRAPHY SYSTEM
+         ================================================================ -->
+    <section id="typography" class="pt-10 reveal">
+      <div class="bento-card p-6 sm:p-10 bg-white">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-apt-emerald mb-1">05 / Typographic Hierarchy</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-apt-ink tracking-tight">Typography System</h2>
+          </div>
+          <span class="font-mono text-[10.5px] uppercase tracking-wider text-apt-ink/50">3-Font Engineering Stack</span>
+        </div>
 
+        <!-- 3-Column Type Specimen Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+          <!-- Display Font -->
+          <div class="rounded-2xl bg-apt-cream p-6 border border-apt-ink/5 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-apt-emerald block mb-3">Display · Headlines</span>
+              <div class="font-display text-5xl font-extrabold text-apt-ink leading-none mb-3">Aa</div>
+              <div class="font-display text-xl font-bold text-apt-ink">Syne</div>
+            </div>
+            <div class="mt-5 pt-4 border-t border-apt-ink/10 space-y-1">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-apt-sage">Weights: 600 / 700 / 800</div>
+              <p class="text-xs text-apt-ink/65 leading-relaxed">Geometric, wide-set display face giving the brand an unmistakable industrial voice.</p>
+            </div>
+          </div>
+
+          <!-- Body Font -->
+          <div class="rounded-2xl bg-apt-cream p-6 border border-apt-ink/5 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-apt-emerald block mb-3">Primary · Body Copy</span>
+              <div class="font-sans text-5xl font-bold text-apt-ink leading-none mb-3">Aa</div>
+              <div class="font-sans text-xl font-bold text-apt-ink">Space Grotesk</div>
+            </div>
+            <div class="mt-5 pt-4 border-t border-apt-ink/10 space-y-1">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-apt-sage">Weights: 400 / 500 / 700</div>
+              <p class="text-xs text-apt-ink/65 leading-relaxed">Crisp proportional sans built for high legibility across visiting cards and digital decks.</p>
+            </div>
+          </div>
+
+          <!-- Mono Font -->
+          <div class="rounded-2xl bg-apt-cream p-6 border border-apt-ink/5 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-apt-emerald block mb-3">Technical · Metadata</span>
+              <div class="font-mono text-5xl font-semibold text-apt-ink leading-none mb-3">01</div>
+              <div class="font-mono text-lg font-semibold text-apt-ink">JetBrains Mono</div>
+            </div>
+            <div class="mt-5 pt-4 border-t border-apt-ink/10 space-y-1">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-apt-sage">Weights: 400 / 500 / 600</div>
+              <p class="text-xs text-apt-ink/65 leading-relaxed">Precision monospace used for specs, colour codes, contact details, and section labels.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive Type Tester -->
+        <div class="rounded-2xl border border-apt-ink/10 p-6 bg-white">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <label for="typeTesterInput" class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-apt-emerald">Live Type Tester</label>
+            <span class="font-mono text-[10px] text-apt-ink/50">Edit below to preview Syne Bold</span>
+          </div>
+          <input
+            id="typeTesterInput"
+            type="text"
+            value="Innovate · Develop · Deliver"
+            class="w-full font-display text-2xl sm:text-4xl font-bold text-apt-ink bg-transparent border-b border-apt-ink/15 focus:border-apt-emerald focus:outline-none pb-2 transition"
+          />
+          <div class="mt-4 font-mono text-[11px] tracking-[0.06em] text-apt-ink/55 flex flex-wrap gap-x-6 gap-y-1">
+            <span>ABCDEFGHIJKLMNOPQRSTUVWXYZ</span>
+            <span>abcdefghijklmnopqrstuvwxyz</span>
+            <span>0123456789</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    
     <!-- ================================================================
          06 / INTERACTIVE EMAIL SIGNATURE PREVIEW
          ================================================================ -->
